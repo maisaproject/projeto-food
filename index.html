@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Precificação Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Precificação Inteligente</h1>
+            <p class="subtitle">Cálculos em tempo real - Gestão de custos e precificação integradas</p>
+        </header>
+        
+        <div class="calculator">
+            <div class="tabs">
+                <div class="tab active" data-tab="gestao-custos">Gestão de Custos</div>
+                <div class="tab" data-tab="precificacao">Precificação</div>
+            </div>
+            
+            <div class="tab-content active" id="tab-gestao-custos">
+                <h2 class="section-title">Gestão de Custos de Insumos</h2>
+                
+                <div class="highlight-box">
+                    <p><strong>Como funciona:</strong> Adicione seus insumos aqui. O custo total será automaticamente transferido para a aba de Precificação.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insumo-nome">Nome do Insumo</label>
+                    <input type="text" id="insumo-nome" placeholder="Ex: Farinha de Trigo ou Ovos">
+                </div>
+                
+                <div class="unit-section">
+                    <div class="unit-section-title">Quantidade Utilizada por Unidade</div>
+                    <div class="quantity-input-container">
+                        <input type="number" id="insumo-quantidade" placeholder="Ex: 300 ou 3" min="0" class="quantity-input">
+                        <div class="unit-display" id="unit-display">g</div>
+                    </div>
+                    <div class="unidade-selector" id="unidade-utilizada">
+                        <div class="unidade-option active" data-unit="g" data-factor="1">Gramas (g)</div>
+                        <div class="unidade-option" data-unit="kg" data-factor="1000">Quilogramas (kg)</div>
+                        <div class="unidade-option" data-unit="un" data-factor="1">Unidade (un)</div>
+                    </div>
+                    <div class="unidade-info">Quantidade utilizada para produzir uma unidade do produto</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insumo-preco-total">Preço Pago pelo Insumo</label>
+                    <div class="input-with-symbol">
+                        <span class="symbol">R$</span>
+                        <input type="number" id="insumo-preco-total" placeholder="Ex: 5.00" min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="unit-section">
+                    <div class="unit-section-title">Quantidade Total Comprada</div>
+                    <div class="quantity-input-container">
+                        <input type="number" id="insumo-quantidade-total" placeholder="Ex: 1000 ou 12" min="0" class="quantity-input">
+                        <div class="unit-display" id="unit-display-total">g</div>
+                    </div>
+                    <div class="unidade-selector" id="unidade-comprada">
+                        <div class="unidade-option active" data-unit="g" data-factor="1">Gramas (g)</div>
+                        <div class="unidade-option" data-unit="kg" data-factor="1000">Quilogramas (kg)</div>
+                        <div class="unidade-option" data-unit="un" data-factor="1">Unidade (un)</div>
+                    </div>
+                    <div class="unidade-info">Quantidade total que você comprou pelo preço informado</div>
+                </div>
+                
+                <button class="btn btn-success" id="add-insumo">
+                    <span>+</span> Adicionar Insumo
+                </button>
+                
+                <div class="cost-summary">
+                    <div class="cost-item">
+                        <div class="cost-label">Custo Unitário deste Insumo</div>
+                        <div class="cost-amount" id="custo-insumo-unitario">R$ 0,00</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">Custo Total dos Insumos</div>
+                        <div class="cost-amount" id="custo-total-insumos">R$ 0,00</div>
+                    </div>
+                </div>
+                
+                <div class="insumos-list" id="lista-insumos">
+                    <p style="text-align: center; color: #666; padding: 20px;">Nenhum insumo adicionado</p>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab-precificacao">
+                <h2 class="section-title">Precificação <span class="real-time-indicator">TEMPO REAL</span></h2>
+                
+                <div class="highlight-box">
+                    <p><strong>Informação:</strong> O CMV é calculado automaticamente com base nos insumos adicionados na aba de Gestão de Custos.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cmv">Custo de Matéria-Prima por Unidade (CMV)</label>
+                    <div class="input-with-symbol">
+                        <span class="symbol">R$</span>
+                        <input type="number" id="cmv" min="0" step="0.01" value="0.00" readonly>
+                    </div>
+                    <small>Preenchido automaticamente com base nos insumos</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="despesas-variaveis">Despesas Variáveis (% sobre a venda)</label>
+                    <div class="input-with-symbol">
+                        <input type="number" id="despesas-variaveis" min="0" step="0.1" placeholder="Ex: 10.0">
+                        <span class="symbol" style="left: auto; right: 15px;">%</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="despesas-fixas">Total de Despesas Fixas Mensais</label>
+                    <div class="input-with-symbol">
+                        <span class="symbol">R$</span>
+                        <input type="number" id="despesas-fixas" min="0" step="0.01" placeholder="Ex: 1500.00">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vendas-mensais">Estimativa de Vendas Mensais (unidades)</label>
+                    <input type="number" id="vendas-mensais" min="1" placeholder="Ex: 100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="lucro-desejado">Margem de Lucro Desejada (% sobre a venda)</label>
+                    <div class="input-with-symbol">
+                        <input type="number" id="lucro-desejado" min="0" step="0.1" placeholder="Ex: 20.0">
+                        <span class="symbol" style="left: auto; right: 15px;">%</span>
+                    </div>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-title">Preço de Venda Sugerido</div>
+                        <div class="result-value" id="preco-venda">R$ 0,00</div>
+                        
+                        <div class="breakdown">
+                            <div class="breakdown-item">
+                                <span>Markup Divisor:</span>
+                                <span class="breakdown-value" id="markup-divisor">0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title">Lucro e Rentabilidade</div>
+                        
+                        <div class="breakdown">
+                            <div class="breakdown-item">
+                                <span>Ponto de Equilíbrio (unidades):</span>
+                                <span class="breakdown-value" id="ponto-equilibrio">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Lucro por Unidade:</span>
+                                <span class="breakdown-value profit" id="lucro-unitario">R$ 0,00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Lucro Mensal Estimado:</span>
+                                <span class="breakdown-value profit" id="lucro-mensal">R$ 0,00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Rentabilidade (%):</span>
+                                <span class="breakdown-value profit" id="rentabilidade">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Custo de insumos aplicado com sucesso!</div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
